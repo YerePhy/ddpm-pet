@@ -1,0 +1,42 @@
+[project]
+name = "ddpm-pet"
+version = "0.1.0"
+description = "DDPM for PET imaging"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "monai",
+    "monai-generative",
+    "torch",
+    "nilearn",
+    "nibabel",
+    "pyprojroot",
+    "pyyaml",
+    "pytorch-lightning",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel",
+]
+
+[tool.uv]
+find-links = [
+    "https://download.pytorch.org/whl/cu124",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ddpm_pet"]
